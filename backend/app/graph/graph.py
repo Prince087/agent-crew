@@ -2,12 +2,16 @@ from langgraph.graph import StateGraph, END
 from app.graph.state import AgentState
 from app.graph.supervisor import supervisor_node
 
+MAX_ITERATIONS = 6
+
 def researcher_stub(state: AgentState) -> dict:
     print("[Researcher] pretending to research...")
     return {"messages": ["Researcher did stub work"]}
 
 def route_after_supervisor(state: AgentState) -> str:
-    return END if state["next_agent"] == "END" else "researcher"
+    if state["next_agent"] == "END" or state["iteration_count"] >= MAX_ITERATIONS:
+        return END
+    return "researcher"
 
 def build_graph():
     graph = StateGraph(AgentState)
