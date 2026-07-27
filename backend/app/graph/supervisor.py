@@ -5,20 +5,18 @@ from app.graph.schemas import SupervisorDecision
 llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
 structured_llm = llm.with_structured_output(SupervisorDecision)
 
-SUPERVISOR_PROMPT = """You are supervisor coordinating a team of agents to complete a task.
+SUPERVISOR_PROMPT = """You are a supervisor coordinating a team of agents to complete a task.
 
-Task : {task}
+Task: {task}
 
 Progress so far:
 {messages}
 
 Available agents:
-- researcher: gathers information, searches for facts
-- coder: writes and test codes
-- critic: reviews output quality and correctness
+- researcher: gathers information, searches the web for facts
 
-Decide which agent should act next, or return END if the task is complete.
-Do not call the same agent more then twice in a row without new information. 
+Only the researcher is available right now. Decide whether the researcher should
+continue gathering information, or whether enough has been found to return END.
 """
 
 
