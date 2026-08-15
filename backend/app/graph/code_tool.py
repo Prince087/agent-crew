@@ -34,6 +34,10 @@ def _inplacevar_guard(op, x, y):
 def execute_python_code(code: str, timeout_seconds: int = 5) -> str:
     restricted_globals = safe_globals.copy()
     restricted_globals["__builtins__"] = safe_builtins.copy()
+    restricted_globals["__builtins__"].update({
+        "all": all, "any": any, "sum": sum, "min": min, "max": max,
+        "sorted": sorted, "len": len, "range": range, "enumerate": enumerate,
+    })
 
     restricted_globals["_getiter_"] = default_guarded_getiter
     restricted_globals["_getitem_"] = default_guarded_getitem

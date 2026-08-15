@@ -18,14 +18,12 @@ Respond with ONLY the Python code, no explanation, no markdown fences.
 
 def coder_node(state: AgentState) -> dict:
     context = "\n".join(state["messages"][-3:]) if state["messages"] else "No prior context."
-
     print(f"[Coder] generating code for: {state['task']}")
 
     prompt = CODER_PROMPT.format(task=state["task"], context=context)
     response = coder_llm.invoke(prompt)
     code = response.content.strip()
 
-    # Strip markdown fences if the model added them anyway
     if code.startswith("```"):
         code = code.split("```")[1]
         code = code.replace("python", "", 1).strip()
@@ -36,5 +34,7 @@ def coder_node(state: AgentState) -> dict:
     print(f"[Coder] execution result: {execution_result}")
 
     return {
-        "messages": [f"Coder wrote and ran code. Output: {execution_result}"],
+        "messages": [
+            f"Coder wrote this code:\n```python\n{code}\n```\nExecution output: {execution_result}"
+        ],
     }
